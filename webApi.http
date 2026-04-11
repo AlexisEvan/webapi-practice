@@ -3,30 +3,4 @@
 GET {{webApi_HostAddress}}/weatherforecast/
 Accept: application/json
 
-### add
-# POST http://localhost:5062/VideoGame
-#Content-Type: application/json
-
-#{
-#  "title": "Elden Ring",
-#  "genre": "Action RPG",
-#  "releaseDate": "25/02/2022",
-# "platform": "PS5"
-#}
-
-### update
-# PUT http://localhost:5062/VideoGame/1
-# Content-Type: application/json
-#
-# {
-#   "id": 1,
-#   "title": "Spider-Man 2 Updated",
-#   "genre": "Action",
-#   "releaseDate": "20/10/2023",
-#   "platform": "PS5"
-# }
-
-## delete
-DELETE http://localhost:5062/VideoGame/1
-
-
+###
