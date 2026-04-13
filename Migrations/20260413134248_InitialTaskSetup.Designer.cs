@@ -10,9 +10,9 @@ using webApi.Data;
 
 namespace webApi.Migrations
 {
-    [DbContext(typeof(VideoGameDbContext))]
-    [Migration("20260411141916_Seeding")]
-    partial class Seeding
+    [DbContext(typeof(TaskDbContext))]
+    [Migration("20260413134248_InitialTaskSetup")]
+    partial class InitialTaskSetup
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,7 +24,7 @@ namespace webApi.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("webApi.Models.VideoGame", b =>
+            modelBuilder.Entity("webApi.Models.TaskItem", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -32,17 +32,8 @@ namespace webApi.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Genre")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Platform")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ReleaseDate")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<bool>("IsComplete")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -50,32 +41,20 @@ namespace webApi.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("VideoGames");
+                    b.ToTable("TaskItems");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Genre = "Action",
-                            Platform = "PS5",
-                            ReleaseDate = "20/10/2023",
-                            Title = "Spider-Man 2"
+                            IsComplete = false,
+                            Title = "Buy groceries"
                         },
                         new
                         {
                             Id = 2,
-                            Genre = "Adventure",
-                            Platform = "Nintendo Switch",
-                            ReleaseDate = "03/03/2017",
-                            Title = "The Legend of Zelda: Breath of the Wild"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Genre = "Action RPG",
-                            Platform = "PS5",
-                            ReleaseDate = "25/02/2022",
-                            Title = "Elden Ring"
+                            IsComplete = true,
+                            Title = "Walk the dog"
                         });
                 });
 #pragma warning restore 612, 618
