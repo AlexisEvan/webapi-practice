@@ -22,5 +22,61 @@ namespace webApi.Controllers
             var todos = await _context.TaskItems.ToListAsync();
             return Ok(todos);
         }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<TaskItem>> GetTodoById(int id)
+        {
+            var task = await _context.TaskItems.FindAsync(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(task);
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<TaskItem>> CreateTodo(TaskItem taskItem)
+        {
+            _context.TaskItems.Add(taskItem);
+            await _context.SaveChangesAsync();
+
+            return CreatedAtAction(nameof(GetTodoById), new { id = taskItem.Id }, taskItem);
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<TaskItem>> UpdateTodo(int id, TaskItem updatedTask)
+        {
+            var existingTask = await _context.TaskItems.FindAsync(id);
+
+            if (existingTask == null)
+            {
+                return NotFound();
+            }
+
+            existingTask.Title = updatedTask.Title;
+            existingTask.IsComplete = updatedTask.IsComplete;
+
+            await _context.SaveChangesAsync();
+
+            return Ok(existingTask);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteTodo(int id)
+        {
+            var task = await _context.TaskItems.FindAsync(id);
+
+            if (task == null)
+            {
+                return NotFound();
+            }
+
+            _context.TaskItems.Remove(task);
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
     }
 }
